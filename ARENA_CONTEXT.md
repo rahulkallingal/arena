@@ -24,6 +24,13 @@ user, ban/unban, delete accounts, read rooms and delete messages, and act on
 reports. **Before production launch:** wipe all test users except the admin,
 plus all rooms/messages/reports (ask about keeping the Play Reviewer account).
 
+**1.0.6+15 — PRODUCTION (2026-11-29):** Arena is LIVE on Play production.
+Repo synced with production code (v14 was built from `chikkuthomas/arena`
+main — notification history, account deletion, blocked users). Daily topics:
+21 community picks play first from 2026-12-01 (`DailyTopicService.anchorDate`),
+62 "A or B?" topics removed (324 left, all For/Against). Rule: topics must be a
+position you can be For/Against; append new ones at the END of the list.
+
 **v1.14.3 / 1.0.2+10 — Play closed test (versionCode 10):** fixed the
 self-notification after backgrounding — server tags each room push
 `msg_<messageId>`, the app's background handler cancels it when you're the

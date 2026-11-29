@@ -1,4 +1,4 @@
-/// A curated pool of debate "topics of the day" — one for every day of the year.
+/// A curated pool of debate "topics of the day".
 ///
 /// Each is phrased as an open QUESTION ("debate this"), never as a stated fact,
 /// so Arena never looks like it's pushing a claim as true — just inviting an
@@ -10,8 +10,12 @@
 /// nothing that incites hatred against any group, and no harmful/illegal
 /// content. Conspiracies appear only as harmless debate prompts.
 ///
-/// The app picks one per calendar day (see DailyTopicService). With 365 topics
-/// the cycle is a full year before any topic repeats.
+/// Every topic must be a clear position you can be FOR or AGAINST (that is
+/// how rooms work). Avoid "A or B?" questions — "For" means nothing there.
+///
+/// The app plays the list in order, one per day, starting from
+/// DailyTopicService.anchorDate, then loops. Add new topics at the END so the
+/// days already scheduled don't shift; put them first only with a new anchor.
 class DailyTopic {
   final String topic;
   final String category;
@@ -19,12 +23,57 @@ class DailyTopic {
 }
 
 const List<DailyTopic> kDailyTopics = [
-  // ── Science (55) ─────────────────────────────────────────────────────────
+  // ── Community picks — suggested topics, played first from launch ──
+  DailyTopic(
+      'Will AI make India a global tech powerhouse instead of wiping out IT jobs?',
+      'Technology'),
+  DailyTopic('Is online learning just as good as studying on campus?', 'Other'),
+  DailyTopic('Is working from home better than working in an office?', 'Other'),
+  DailyTopic('Is privacy more important than safety?', 'Politics'),
+  DailyTopic(
+      'Should influencers be legally punished for misleading promotions?',
+      'Technology'),
+  DailyTopic(
+      'Should parents get to choose their children\'s careers?',
+      'Other'),
+  DailyTopic('Is AI making students less creative?', 'Technology'),
+  DailyTopic('Is it better to be respected than liked?', 'Other'),
+  DailyTopic(
+      'Should social media be completely banned for children under 16?',
+      'Technology'),
+  DailyTopic(
+      'Is studying abroad better than getting your degree at home?',
+      'Other'),
+  DailyTopic('Is forgiving always the right thing to do?', 'Other'),
+  DailyTopic(
+      'Should employees have a legal right to ignore work calls and messages after hours?',
+      'Politics'),
+  DailyTopic(
+      'Does makeup push unrealistic beauty standards more than it helps people express themselves?',
+      'Other'),
+  DailyTopic('Can AI explain things better than a human tutor?', 'Technology'),
+  DailyTopic('Can money solve most of your personal problems?', 'Other'),
+  DailyTopic(
+      'Should India make social media users show ID and be at least 16?',
+      'Politics'),
+  DailyTopic(
+      'Should people be judged by what they do, not by what they meant to do?',
+      'Other'),
+  DailyTopic('Do you need competition to grow as a person?', 'Other'),
+  DailyTopic(
+      'Should beauty apps be forced to show a warning when a face filter is on?',
+      'Technology'),
+  DailyTopic(
+      'Should we put future generations ahead of what people need today?',
+      'Politics'),
+  DailyTopic(
+      'Should kids and young teens be banned from buying strong skincare and heavy makeup?',
+      'Other'),
+
+  // ── Science ──
   DailyTopic('Are we alone in the universe?', 'Science'),
   DailyTopic('Could our whole world be a giant computer game?', 'Science'),
   DailyTopic('Should people go and live on Mars?', 'Science'),
-  DailyTopic('Do we really choose what we do, or is it already decided?',
-      'Science'),
   DailyTopic('Is nuclear power the cleanest energy we have?', 'Science'),
   DailyTopic('Should we bring back animals that died out long ago?', 'Science'),
   DailyTopic('Could time travel ever be real?', 'Science'),
@@ -35,17 +84,11 @@ const List<DailyTopic> kDailyTopics = [
       'Science'),
   DailyTopic('Would you put your mind into a computer to live forever?',
       'Science'),
-  DailyTopic('Did people invent maths, or was it always there in nature?',
-      'Science'),
   DailyTopic('Could there be another version of you in another world?',
       'Science'),
   DailyTopic("Should doctors be allowed to change a baby's genes before it is "
       'born?', 'Science'),
   DailyTopic('Could we one day stop people from getting old?', 'Science'),
-  DailyTopic('If we found aliens, should we say hello or stay quiet?',
-      'Science'),
-  DailyTopic('Does space go on forever, or does it end somewhere?', 'Science'),
-  DailyTopic('Is your mind just your brain, or something more?', 'Science'),
   DailyTopic('Should we ever make a copy of a human (a clone)?', 'Science'),
   DailyTopic('Would you want to know the exact day you will die?', 'Science'),
   DailyTopic('Is it a good idea to bring back dinosaurs?', 'Science'),
@@ -54,8 +97,6 @@ const List<DailyTopic> kDailyTopics = [
       'Science'),
   DailyTopic('Should we change other planets to live on, even if tiny life is '
       'there?', 'Science'),
-  DailyTopic('Is there life after we die, or does everything just stop?',
-      'Science'),
   DailyTopic('Do animals know who they are, like we do?', 'Science'),
   DailyTopic("If we can't see or touch something, how do we know it's real?",
       'Science'),
@@ -64,37 +105,26 @@ const List<DailyTopic> kDailyTopics = [
   DailyTopic('Is anything faster than light possible?', 'Science'),
   DailyTopic('Could the whole universe be inside a black hole?', 'Science'),
   DailyTopic('If we could, should we bring back cavemen?', 'Science'),
-  DailyTopic('Is luck real, or does everything happen for a reason?',
-      'Science'),
-  DailyTopic('If smarter aliens came, would they help us or hurt us?',
-      'Science'),
   DailyTopic('Can one thing be in two places at the same time?', 'Science'),
   DailyTopic('Should there be a limit on how long a person can live?',
       'Science'),
   DailyTopic('Is fire alive?', 'Science'),
   DailyTopic('If you change every part of a boat, is it still the same boat?',
       'Science'),
-  DailyTopic('Does time really move, or does it only feel that way?',
-      'Science'),
   DailyTopic("Should we keep a backup copy of a person's mind?", 'Science'),
   DailyTopic('Are too many animals dying out for us to stop it now?',
       'Science'),
   DailyTopic('Could we one day build a machine around the sun for energy?',
       'Science'),
-  DailyTopic('Is it scarier to find aliens, or to find we are all alone?',
-      'Science'),
   DailyTopic('Should we change humans so they can live on other planets?',
       'Science'),
   DailyTopic("Do plants feel pain in a way we can't see?", 'Science'),
-  DailyTopic('Are other worlds real science, or just a fun idea?', 'Science'),
-  DailyTopic('Would living forever be a gift or a curse?', 'Science'),
   DailyTopic('Is the sun the best energy for our future?', 'Science'),
   DailyTopic('Could one new sickness wipe out all people?', 'Science'),
   DailyTopic('Is our brain too small to ever understand everything?',
       'Science'),
   DailyTopic("Should we stop dangerous robot research before it's too late?",
       'Science'),
-  DailyTopic('Did life start on Earth, or come from space?', 'Science'),
   DailyTopic('Should rich people spend money on space while people here are '
       'poor?', 'Science'),
   DailyTopic('Can something come from nothing?', 'Science'),
@@ -102,7 +132,7 @@ const List<DailyTopic> kDailyTopics = [
   DailyTopic('Should we try to make people live to 200?', 'Science'),
   DailyTopic('Is it okay to play God with science?', 'Science'),
 
-  // ── Religion & Belief (50) ───────────────────────────────────────────────
+  // ── Religion & Belief ──
   DailyTopic(
       'If God knows everything, did He already know Lucifer would turn against '
       "Him? And if so, was it really Lucifer's own choice?",
@@ -112,13 +142,8 @@ const List<DailyTopic> kDailyTopics = [
   DailyTopic("Can God make a rock so heavy that even He can't lift it?",
       'Religion'),
   DailyTopic('Can a person be good without any religion?', 'Religion'),
-  DailyTopic('Do science and religion have to fight, or can they agree?',
-      'Religion'),
   DailyTopic('If God already planned everything, can anyone really be blamed '
       'for doing wrong?', 'Religion'),
-  DailyTopic('Does praying change anything, or only the person praying?',
-      'Religion'),
-  DailyTopic('Do we have a soul, or is it just our brain?', 'Religion'),
   DailyTopic('Is it good to believe in something with no proof?', 'Religion'),
   DailyTopic('If God forgives everything, why be afraid to do wrong?',
       'Religion'),
@@ -131,41 +156,23 @@ const List<DailyTopic> kDailyTopics = [
   DailyTopic('Is it proud to think your religion is the only true one?',
       'Religion'),
   DailyTopic('If pain makes us stronger, is an easy life a waste?', 'Religion'),
-  DailyTopic('Did people make up God, or did God make people?', 'Religion'),
   DailyTopic("Can someone who doesn't believe in God be a better person than "
       'someone who does?', 'Religion'),
   DailyTopic('If your religion and your heart disagree, which do you follow?',
       'Religion'),
   DailyTopic('Is it fair to be punished forever for the wrongs of one short '
       'life?', 'Religion'),
-  DailyTopic('Does life have a real meaning, or do we make one up?',
-      'Religion'),
   DailyTopic("If God tests us, doesn't that mean He doesn't already know what "
       "we'll do?", 'Religion'),
-  DailyTopic('Has religion done more good or more harm in the world?',
-      'Religion'),
   DailyTopic('Can we be truly free if God made all our wishes for us?',
-      'Religion'),
-  DailyTopic('Is it better to believe a nice lie or a hard truth?',
       'Religion'),
   DailyTopic('If God made us like Him, why are we full of faults?',
       'Religion'),
-  DailyTopic('Should holy books be read word for word, or as stories with '
-      'meaning?', 'Religion'),
-  DailyTopic('Can you choose what to believe, or do beliefs just come to you?',
-      'Religion'),
-  DailyTopic('Is death the end, or a door to something else?', 'Religion'),
   DailyTopic('If miracles were easy to see, would we still need faith?',
       'Religion'),
-  DailyTopic('Does all the evil in the world mean there is no God, or that we '
-      'need one?', 'Religion'),
   DailyTopic('Should we always forgive, even the worst things?', 'Religion'),
-  DailyTopic('Are people born good and made bad, or born selfish and taught to '
-      'be kind?', 'Religion'),
   DailyTopic('If a tree falls and no one hears it, does it make a sound?',
       'Religion'),
-  DailyTopic('Should the meaning of your life come from inside you, or from '
-      'God?', 'Religion'),
   DailyTopic('Can you believe in something bigger without any religion?',
       'Religion'),
   DailyTopic('Would you take a pill that ends all your pain but also stops you '
@@ -174,27 +181,18 @@ const List<DailyTopic> kDailyTopics = [
       'Religion'),
   DailyTopic('Does a habit still matter after you stop believing in it?',
       'Religion'),
-  DailyTopic('Is hope a strength, or a way to hide from the truth?',
-      'Religion'),
   DailyTopic('Can something be wrong even if no one gets hurt?', 'Religion'),
   DailyTopic('If everyone forgot you, would your life still mean something?',
-      'Religion'),
-  DailyTopic('Is being humble a good thing, or just thinking low of yourself?',
       'Religion'),
   DailyTopic('Should we forgive dead people for the bad things they did?',
       'Religion'),
   DailyTopic('Do we only have religion because we are afraid to die?',
       'Religion'),
-  DailyTopic('Can any kind act be truly selfless, or is there always something '
-      'in it for us?', 'Religion'),
   DailyTopic('If you could live forever but never leave Earth, would you?',
       'Religion'),
   DailyTopic('Do we need some pain for life to mean anything?', 'Religion'),
-  DailyTopic('Does believing in fate make people lazy or calm?', 'Religion'),
-  DailyTopic('Is doubting your faith a bad thing, or part of having faith?',
-      'Religion'),
 
-  // ── Movies & Pop culture (45) ────────────────────────────────────────────
+  // ── Movies & Pop culture ──
   DailyTopic('Are Marvel movies better than DC movies?', 'Movies'),
   DailyTopic('Are too many remakes ruining movies?', 'Movies'),
   DailyTopic('Is the book always better than the movie?', 'Movies'),
@@ -254,7 +252,7 @@ const List<DailyTopic> kDailyTopics = [
   DailyTopic('Do we watch too much TV these days?', 'Movies'),
   DailyTopic('Is the bad guy sometimes more fun than the hero?', 'Movies'),
 
-  // ── Politics & Society (50) ──────────────────────────────────────────────
+  // ── Politics & Society ──
   DailyTopic('Should everyone be made by law to vote?', 'Politics'),
   DailyTopic('Should there be a limit on how much money one person can have?',
       'Politics'),
@@ -286,17 +284,13 @@ const List<DailyTopic> kDailyTopics = [
   DailyTopic('Should people be made to stop working at a certain age?',
       'Politics'),
   DailyTopic('Is war ever the right thing to do?', 'Politics'),
-  DailyTopic('Is "cancelling" someone online fair, or is it bullying?',
-      'Politics'),
   DailyTopic('Should there be a limit on how many children a person can have?',
       'Politics'),
   DailyTopic('Is it wrong to be rich while others are starving?', 'Politics'),
   DailyTopic('Should it be a crime for politicians to lie?', 'Politics'),
   DailyTopic('Should we close all prisons and find a better way?', 'Politics'),
-  DailyTopic('Which matters more: being free or being safe?', 'Politics'),
   DailyTopic('Should rich people get better hospitals than poor people?',
       'Politics'),
-  DailyTopic('Are taxes fair, or are they like stealing?', 'Politics'),
   DailyTopic('After someone finishes prison, should they get a fresh start?',
       'Politics'),
   DailyTopic('Is it ever okay for the government to lie to people?',
@@ -306,8 +300,6 @@ const List<DailyTopic> kDailyTopics = [
   DailyTopic('Do people who work hard always get what they deserve?',
       'Politics'),
   DailyTopic('Should a person be allowed to sell their own body parts?',
-      'Politics'),
-  DailyTopic('Is telling on your boss for doing wrong brave, or a betrayal?',
       'Politics'),
   DailyTopic('Is it fair to judge people from the past by today\'s rules?',
       'Politics'),
@@ -325,8 +317,6 @@ const List<DailyTopic> kDailyTopics = [
       'Politics'),
   DailyTopic('Should the news ever be controlled by the government?',
       'Politics'),
-  DailyTopic('Is patriotism (love of country) a strength or a danger?',
-      'Politics'),
   DailyTopic('Should there be a top limit on how much a boss can earn?',
       'Politics'),
   DailyTopic('Should everyone get free healthcare?', 'Politics'),
@@ -336,8 +326,7 @@ const List<DailyTopic> kDailyTopics = [
   DailyTopic('Should very old leaders step down for younger ones?',
       'Politics'),
 
-  // ── Sports (35) ──────────────────────────────────────────────────────────
-  DailyTopic('Messi or Ronaldo — who is the best ever?', 'Sports'),
+  // ── Sports ──
   DailyTopic('Should video games (esports) count as a real sport?', 'Sports'),
   DailyTopic('Is it fair that some people are just born better at sport?',
       'Sports'),
@@ -360,8 +349,6 @@ const List<DailyTopic> kDailyTopics = [
       'Sports'),
   DailyTopic('Should countries that treat people badly host big sports '
       'events?', 'Sports'),
-  DailyTopic('What matters more: one star player or the whole team?',
-      'Sports'),
   DailyTopic('Should every sport limit how much teams can spend on players?',
       'Sports'),
   DailyTopic('Is it rude to celebrate too much when beating a weaker team?',
@@ -376,17 +363,13 @@ const List<DailyTopic> kDailyTopics = [
       'Sports'),
   DailyTopic('Is good behaviour in sport dying out?', 'Sports'),
   DailyTopic('Should we still respect players who cheated to win?', 'Sports'),
-  DailyTopic('Is being great at sport more about talent or hard work?',
-      'Sports'),
   DailyTopic('Should betting on sports be banned?', 'Sports'),
   DailyTopic('Can we ever really compare players from different times?',
       'Sports'),
   DailyTopic('Should losing teams still get a prize for taking part?',
       'Sports'),
-  DailyTopic('Is winning all that matters, or how you play?', 'Sports'),
-  DailyTopic('Should kids be pushed to win, or just to have fun?', 'Sports'),
 
-  // ── Technology (45) ──────────────────────────────────────────────────────
+  // ── Technology ──
   DailyTopic('Will robots and computers take most of our jobs?', 'Technology'),
   DailyTopic('If a computer becomes smart like a person, should it have '
       'rights?', 'Technology'),
@@ -435,8 +418,6 @@ const List<DailyTopic> kDailyTopics = [
   DailyTopic('Is doing things easily worth giving up our privacy?',
       'Technology'),
   DailyTopic('Would you let a robot look after your child?', 'Technology'),
-  DailyTopic('Is hiding your name online a right, or a way for cowards to be '
-      'mean?', 'Technology'),
   DailyTopic('Should we bring back a dead loved one as a chat robot?',
       'Technology'),
   DailyTopic('Should there be a limit on how much screen time we get?',
@@ -456,12 +437,10 @@ const List<DailyTopic> kDailyTopics = [
   DailyTopic('Do we trust computers too much?', 'Technology'),
   DailyTopic('Is it safe to put our whole life on our phones?', 'Technology'),
 
-  // ── History (40) ─────────────────────────────────────────────────────────
+  // ── History ──
   DailyTopic('Did people really land on the moon, or was it faked?',
       'History'),
   DailyTopic('Who really built the pyramids?', 'History'),
-  DailyTopic('Can one person really change history, or would it happen '
-      'anyway?', 'History'),
   DailyTopic('Was dropping the atom bomb ever the right thing to do?',
       'History'),
   DailyTopic('Is history only the story the winners tell?', 'History'),
@@ -479,7 +458,6 @@ const List<DailyTopic> kDailyTopics = [
   DailyTopic('Should countries pay for the wrongs they did long ago?',
       'History'),
   DailyTopic('Did old peoples have skills we have now forgotten?', 'History'),
-  DailyTopic('Was Napoleon a hero or a bully?', 'History'),
   DailyTopic('Could the Titanic disaster have been stopped?', 'History'),
   DailyTopic('Is it fair to blame a whole country for what their ancestors '
       'did?', 'History'),
@@ -487,13 +465,9 @@ const List<DailyTopic> kDailyTopics = [
       'History'),
   DailyTopic('Should we still celebrate explorers who took over other lands?',
       'History'),
-  DailyTopic('Does religion hold back human progress, or push it forward?',
-      'History'),
   DailyTopic('Did just one man kill President Kennedy, or was it more?',
       'History'),
   DailyTopic('Should we judge people from the past by today\'s rules?',
-      'History'),
-  DailyTopic('Did finding the "New World" do more good or more harm?',
       'History'),
   DailyTopic('Were the old "Dark Ages" really that dark?', 'History'),
   DailyTopic('Could one battle going the other way have changed everything?',
@@ -502,54 +476,35 @@ const List<DailyTopic> kDailyTopics = [
   DailyTopic('Was the French uprising worth all the blood?', 'History'),
   DailyTopic('Are we doomed to repeat the same mistakes from history?',
       'History'),
-  DailyTopic('Did big empires bring more order, or more pain?', 'History'),
-  DailyTopic('Was the race to space really about science, or just pride?',
-      'History'),
   DailyTopic('Is most history we read just one-sided?', 'History'),
-  DailyTopic('Were the old days better, or are these the best times yet?',
-      'History'),
   DailyTopic('Did the Great Wall of China actually work?', 'History'),
-  DailyTopic('Was slavery ended because it was wrong, or because of money?',
-      'History'),
   DailyTopic('Would the world be more peaceful with no borders between '
       'countries?', 'History'),
-  DailyTopic('Did any empire really end, or just change its name?', 'History'),
   DailyTopic('Was Alexander the Great really that great?', 'History'),
   DailyTopic('Did losing the great library of old set us back for years?',
       'History'),
   DailyTopic('Could a single law have stopped the world wars?', 'History'),
-  DailyTopic('Have humans always been at war, or is peace possible?',
-      'History'),
-  DailyTopic('Do we learn from history, or just forget it?', 'History'),
 
-  // ── Other: fun questions & easy dilemmas (45) ────────────────────────────
+  // ── Other: fun questions & easy dilemmas ──
   DailyTopic('Is a hot dog a sandwich?', 'Other'),
   DailyTopic('Does the 5-second rule make dropped food safe to eat?', 'Other'),
   DailyTopic('Would you push a button for a million dollars if a stranger far '
       'away died?', 'Other'),
   DailyTopic("Is it ever okay to lie to protect someone's feelings?", 'Other'),
   DailyTopic('Would you want to know the exact day you will die?', 'Other'),
-  DailyTopic('If you could save your pet or a stranger, who would you pick?',
-      'Other'),
-  DailyTopic('If you could read minds, would your life get better or worse?',
-      'Other'),
   DailyTopic('Would you live forever if everyone you love still grew old and '
       'died?', 'Other'),
   DailyTopic("Is it wrong to eat animals if we don't need to?", 'Other'),
   DailyTopic('Would you give up the internet forever for a million dollars?',
       'Other'),
-  DailyTopic('Is pineapple on pizza okay, or wrong?', 'Other'),
   DailyTopic('If you could undo one choice in your life, should you?', 'Other'),
   DailyTopic('Would you let one stranger die to save five others?', 'Other'),
-  DailyTopic('Is it better to be feared or loved?', 'Other'),
   DailyTopic('Would you want to know every lie people have told you?',
       'Other'),
   DailyTopic('Is it ever okay to stop talking to someone with no reason?',
       'Other'),
   DailyTopic('Would you erase a sad memory if you could?', 'Other'),
   DailyTopic("Is it ever okay to read someone's private messages?", 'Other'),
-  DailyTopic('Would you pick a normal life, or risk it all for a great or '
-      'terrible one?', 'Other'),
   DailyTopic('Is water wet?', 'Other'),
   DailyTopic('Would you make a copy of yourself if you could?', 'Other'),
   DailyTopic('Is getting revenge ever okay?', 'Other'),
@@ -571,18 +526,13 @@ const List<DailyTopic> kDailyTopics = [
   DailyTopic('Can being jealous be a sign of love?', 'Other'),
   DailyTopic('Would you want to know what people really think of you?',
       'Other'),
-  DailyTopic('Is it worse to fail, or to never even try?', 'Other'),
   DailyTopic('Would you give up music forever to never feel pain?', 'Other'),
   DailyTopic('Is it ever too late to start again?', 'Other'),
   DailyTopic('Would you take a pill that makes you happy but lazy?', 'Other'),
   DailyTopic('Is being loyal more important than being honest?', 'Other'),
   DailyTopic('Would you live without sleep if you never got tired?', 'Other'),
-  DailyTopic('Is it better to be a big name in a small place, or small in a '
-      'big place?', 'Other'),
   DailyTopic('Would you tell the whole world your biggest secret for lots of '
       'money?', 'Other'),
   DailyTopic('Would you swap lives with a stranger if you could never swap '
       'back?', 'Other'),
-  DailyTopic('Is success more about luck or hard work?', 'Other'),
-  DailyTopic('Would you rather be very rich or very happy?', 'Other'),
 ];

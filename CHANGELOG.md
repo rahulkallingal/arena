@@ -2,6 +2,23 @@
 
 All notable changes to Arena will be documented in this file.
 
+## [1.0.6] - November 29, 2026 (Play versionCode 15, production)
+
+### 🔁 Repo synced with production
+- `main` was behind Play: production v14 (1.0.5) was built from
+  `chikkuthomas/arena` main (1.0.4+13: notification history, in-app account
+  deletion, blocked-users screen, timezone-safe daily topic). Merged that into
+  `main`; verified by comparing the app strings of a build against the Play v14
+  APK (identical user-facing text).
+
+### ✨ Changed — daily topics
+- **21 community-suggested topics** (education, AI, work, social media, beauty,
+  life choices) added at the front and played one per day from **1 Dec 2026**
+  (`DailyTopicService.anchorDate`), then the rest of the list loops.
+- **Removed 62 "A or B?" topics** (e.g. "rich or happy?") — For/Against makes
+  no sense on them. Pool is now 324 topics, all clear For/Against positions.
+- Older app versions still compute the old list until users update.
+
 ## [Server] - October 10, 2026 (night) — Admin user & room control
 
 ### ✨ Added (deployed)

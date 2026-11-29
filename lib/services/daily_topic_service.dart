@@ -26,13 +26,22 @@ class DailyTopicService {
   /// DIFFERENT topics for the same calendar day, and (because roomIdFor keys
   /// off the local date) could each create their own room for the same debate:
   /// two "Topic of the Day" rooms with identical text, one of them dead.
+  ///
+  /// The list plays in order from [anchorDate]: kDailyTopics[0] on that day,
+  /// [1] the next, looping when it runs out. Dart's % never returns a negative
+  /// for a positive divisor, so dates before the anchor still work.
   DailyTopic topicFor(DateTime date) {
-    final dayNumber =
-        DateTime.utc(date.year, date.month, date.day).millisecondsSinceEpoch ~/
-            Duration.millisecondsPerDay;
-    final index = dayNumber % kDailyTopics.length;
+    final index =
+        (_dayNumber(date) - _dayNumber(anchorDate)) % kDailyTopics.length;
     return kDailyTopics[index];
   }
+
+  /// The day the current topic list starts on (see topicFor).
+  static final DateTime anchorDate = DateTime(2026, 12, 1);
+
+  static int _dayNumber(DateTime d) =>
+      DateTime.utc(d.year, d.month, d.day).millisecondsSinceEpoch ~/
+      Duration.millisecondsPerDay;
 
   DailyTopic todayTopic() => topicFor(_today());
 
